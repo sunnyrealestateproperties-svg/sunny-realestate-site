@@ -1,6 +1,7 @@
 /* Sunny Maniyar · Land & Legality — shared data + UI
    Data transcribed from Sunny's Notion records (Aug 2026). Map pins resolved from his Google links. */
-const WA="917666369251";
+const WA=(document.body&&document.body.dataset.wa)||"917666369251";
+const WA_TXT=(document.body&&document.body.dataset.waTxt)||"+91 76663 69251";
 const IG="https://www.instagram.com/sunny.realestateproperties/";
 const WAsvg='<svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2a10 10 0 00-8.5 15.3L2 22l4.8-1.4A10 10 0 1012 2zm5.3 14.2c-.2.6-1.3 1.2-1.8 1.2-.5.1-1 .1-1.7-.1-.4-.1-.9-.3-1.6-.6-2.8-1.2-4.6-4-4.7-4.2-.1-.2-1.1-1.5-1.1-2.8 0-1.3.7-2 .9-2.2.2-.3.5-.3.7-.3h.5c.2 0 .4 0 .6.5.2.5.7 1.8.8 1.9.1.1.1.3 0 .5-.3.6-.6.7-.8 1-.1.2-.3.3-.1.6.2.3.8 1.3 1.7 2.1 1.2 1 2.1 1.4 2.4 1.5.2.1.4.1.5-.1.2-.2.6-.7.7-.9.2-.3.4-.2.6-.1.2.1 1.4.7 1.6.8.2.1.4.2.4.3.1.1.1.6-.1 1.2z"/></svg>';
 const PIN='<svg viewBox="0 0 24 24"><path d="M12 21s7-6.3 7-11a7 7 0 10-14 0c0 4.7 7 11 7 11z"/><circle cx="12" cy="10" r="2.4"/></svg>';
@@ -83,7 +84,7 @@ function navHTML(){
     <div class="navlinks">${links.map(l=>`<a class="lk ${PAGE===l[2]?'on':''}${l[2]==='landguard'?' lg':''}" href="${l[0]}">${l[2]==='landguard'?'<svg viewBox="0 0 24 24"><path d="M12 3l8 3v6c0 4.5-3.4 8.3-8 9-4.6-.7-8-4.5-8-9V6z"/><path d="M8.5 12l2.4 2.4 4.6-4.6"/></svg>':''}${l[1]}</a>`).join('')}</div>
     <div class="nav-cta">
       <button class="btn line" onclick="openLead(null)">Enquire</button>
-      <a class="btn primary" href="${SELLER_URL}" target="_blank" rel="noopener">Submit your property</a>
+      ${PAGE==='landguard'?'':`<a class="btn primary" href="${SELLER_URL}" target="_blank" rel="noopener">Submit your property</a>`}
     </div>
   </div></nav>
   <div class="tabbar">
@@ -108,7 +109,7 @@ function footHTML(){
       <div class="flinks">
         <div class="col"><span class="h">Browse</span><a href="parcels.html">All parcels</a><a href="map.html">Map</a><a href="videos.html">Instagram</a></div>
         <div class="col"><span class="h">Work with Sunny</span><a href="landguard.html">LandGuard: protect your land</a><a href="consult.html">Consultation</a><a href="consult.html#ebook">Free ebook</a><a href="about.html">About</a></div>
-        <div class="col"><span class="h">Direct</span><a href="https://wa.me/${WA}" target="_blank" rel="noopener">+91 76663 69251</a><a href="${IG}" target="_blank" rel="noopener">@sunny.realestateproperties</a></div>
+        <div class="col"><span class="h">Direct</span><a href="https://wa.me/${WA}" target="_blank" rel="noopener">${WA_TXT}</a><a href="${IG}" target="_blank" rel="noopener">@sunny.realestateproperties</a></div>
       </div>
     </div>
     <div class="fbot">
