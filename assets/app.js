@@ -77,10 +77,10 @@ const REELS=[
 const PAGE=document.body.dataset.page||"";
 const SELLER_URL="https://superprofile.bio/vp/6a8d21478361f600133d4612";
 function navHTML(){
-  const links=[["parcels.html","Parcels","parcels"],["map.html","Map","map"],["videos.html","Instagram","videos"],["consult.html","Consult","consult"],["about.html","About","about"]];
+  const links=[["landguard.html","LandGuard","landguard"],["parcels.html","Parcels","parcels"],["map.html","Map","map"],["videos.html","Instagram","videos"],["consult.html","Consult","consult"],["about.html","About","about"]];
   return `<nav class="site"><div class="wrap navrow">
     <a href="index.html" class="brand"><img class="mk" src="assets/logo-mark.png" alt="Sunny Real Estate" width="36" height="36"><span><b>Sunny Real Estate</b><small>Land &amp; Legality · Nashik</small></span></a>
-    <div class="navlinks">${links.map(l=>`<a class="lk ${PAGE===l[2]?'on':''}" href="${l[0]}">${l[1]}</a>`).join('')}</div>
+    <div class="navlinks">${links.map(l=>`<a class="lk ${PAGE===l[2]?'on':''}${l[2]==='landguard'?' lg':''}" href="${l[0]}">${l[2]==='landguard'?'<svg viewBox="0 0 24 24"><path d="M12 3l8 3v6c0 4.5-3.4 8.3-8 9-4.6-.7-8-4.5-8-9V6z"/><path d="M8.5 12l2.4 2.4 4.6-4.6"/></svg>':''}${l[1]}</a>`).join('')}</div>
     <div class="nav-cta">
       <button class="btn line" onclick="openLead(null)">Enquire</button>
       <a class="btn primary" href="${SELLER_URL}" target="_blank" rel="noopener">Submit your property</a>
@@ -88,6 +88,7 @@ function navHTML(){
   </div></nav>
   <div class="tabbar">
     <a href="index.html" class="${PAGE==='home'?'on':''}"><svg viewBox="0 0 24 24"><path d="M3 11l9-8 9 8v9a1 1 0 01-1 1h-5v-7h-6v7H4a1 1 0 01-1-1z"/></svg>Home</a>
+    <a href="landguard.html" class="lgtab ${PAGE==='landguard'?'on':''}"><svg viewBox="0 0 24 24"><path d="M12 3l8 3v6c0 4.5-3.4 8.3-8 9-4.6-.7-8-4.5-8-9V6z"/><path d="M8.5 12l2.4 2.4 4.6-4.6"/></svg>LandGuard</a>
     <a href="parcels.html" class="${PAGE==='parcels'?'on':''}"><svg viewBox="0 0 24 24"><rect x="3" y="3" width="8" height="8" rx="1"/><rect x="13" y="3" width="8" height="8" rx="1"/><rect x="3" y="13" width="8" height="8" rx="1"/><rect x="13" y="13" width="8" height="8" rx="1"/></svg>Parcels</a>
     <a href="map.html" class="${PAGE==='map'?'on':''}"><svg viewBox="0 0 24 24"><path d="M9 20l-6-3V4l6 3 6-3 6 3v13l-6-3-6 3z"/><path d="M9 7v13M15 4v13"/></svg>Map</a>
     <a href="videos.html" class="${PAGE==='videos'?'on':''}"><svg viewBox="0 0 24 24"><rect x="2" y="4" width="20" height="16" rx="3"/><path d="M10 9l5 3-5 3z"/></svg>Instagram</a>
@@ -106,7 +107,7 @@ function footHTML(){
       </div>
       <div class="flinks">
         <div class="col"><span class="h">Browse</span><a href="parcels.html">All parcels</a><a href="map.html">Map</a><a href="videos.html">Instagram</a></div>
-        <div class="col"><span class="h">Work with Sunny</span><a href="consult.html">Consultation</a><a href="consult.html#ebook">Free ebook</a><a href="about.html">About</a></div>
+        <div class="col"><span class="h">Work with Sunny</span><a href="landguard.html">LandGuard: protect your land</a><a href="consult.html">Consultation</a><a href="consult.html#ebook">Free ebook</a><a href="about.html">About</a></div>
         <div class="col"><span class="h">Direct</span><a href="https://wa.me/${WA}" target="_blank" rel="noopener">+91 76663 69251</a><a href="${IG}" target="_blank" rel="noopener">@sunny.realestateproperties</a></div>
       </div>
     </div>

@@ -1,0 +1,579 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0"><link rel="icon" type="image/png" sizes="32x32" href="assets/favicon-32.png"><link rel="icon" type="image/png" sizes="48x48" href="assets/favicon-48.png"><link rel="icon" type="image/png" sizes="512x512" href="assets/favicon.png"><link rel="apple-touch-icon" href="assets/apple-touch-icon.png">
+<title>LandGuard by Sunny · Your land in Nashik, watched while you're away</title>
+<meta name="description" content="Land and plot safeguarding for NRIs and owners who live away. Monthly 7/12, ferfar and IGR checks, geo-tagged site visits and drone surveys across Nashik, Trimbakeshwar and Igatpuri. From ₹15,000 a year.">
+<link rel="canonical" href="https://sunnyrealestate.io/landguard">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Sunny Real Estate">
+<meta property="og:locale" content="en_IN">
+<meta property="og:title" content="LandGuard by Sunny · Your land. Our watch.">
+<meta property="og:description" content="Gangs target land whose owners never visit. We check your 7/12 and your site every month, and tell you the moment something changes.">
+<meta property="og:url" content="https://sunnyrealestate.io/landguard">
+<meta property="og:image" content="https://sunnyrealestate.io/assets/landguard/og-landguard.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="LandGuard by Sunny — Your land. Our watch.">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="LandGuard by Sunny · Your land. Our watch.">
+<meta name="twitter:description" content="Gangs target land whose owners never visit. We check your 7/12 and your site every month.">
+<meta name="twitter:image" content="https://sunnyrealestate.io/assets/landguard/og-landguard.jpg">
+<meta name="theme-color" content="#1E5B41">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@600;700;800&family=Inter:wght@400;500;600&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/styles.css">
+<style>
+/* ---------- LandGuard page ---------- */
+.lg-hero{position:relative;background:var(--ink);color:#fff;overflow:hidden}
+.lg-hero::before{content:"";position:absolute;inset:0;background:radial-gradient(900px 500px at 85% 20%,rgba(30,91,65,.9),transparent 60%),radial-gradient(600px 400px at 0% 100%,rgba(185,138,46,.18),transparent 60%);pointer-events:none}
+.lg-hero .wrap{position:relative;display:grid;grid-template-columns:1.1fr .9fr;gap:56px;align-items:center;padding-top:72px;padding-bottom:72px}
+.lg-hero .kick{color:#E3C27A}
+.lg-brand{display:flex;width:max-content;align-items:center;gap:10px;margin-bottom:22px}
+.lg-brand .sh{width:38px;height:38px;border-radius:10px;background:var(--brand);display:grid;place-items:center;box-shadow:0 0 0 1px rgba(255,255,255,.15)}
+.lg-brand .sh svg{width:20px;height:20px;stroke:#fff;fill:none;stroke-width:1.8}
+.lg-brand b{font-family:var(--disp);font-weight:800;letter-spacing:.06em;font-size:15px}
+.lg-brand small{display:block;font-family:var(--mono);font-size:9px;letter-spacing:.2em;text-transform:uppercase;color:rgba(255,255,255,.6)}
+.lg-hero h1{font-size:clamp(44px,6.4vw,82px);font-weight:800;letter-spacing:-.025em;line-height:.98;margin:14px 0 22px;text-transform:uppercase}
+.lg-hero h1 em{font-style:normal;color:#7FD3A6;display:block}
+.lg-hero .sub{font-size:clamp(15px,1.6vw,18px);color:rgba(255,255,255,.82);max-width:46ch;margin-bottom:30px}
+.lg-hero .cta{display:flex;gap:12px;flex-wrap:wrap}
+.lg-hero .btn.ghost{border-color:rgba(255,255,255,.35);color:#fff;background:transparent}
+.lg-hero .btn.ghost:hover{border-color:#fff}
+.lg-hero .ticks{display:flex;flex-wrap:wrap;gap:8px 20px;margin-top:30px;font-size:13px;color:rgba(255,255,255,.75)}
+.lg-hero .ticks span::before{content:"✓";color:#7FD3A6;font-weight:700;margin-right:7px}
+
+/* sample alert card */
+.alert-card{background:#fff;color:var(--ink);border-radius:16px;box-shadow:0 30px 60px -25px rgba(0,0,0,.55);overflow:hidden;transform:rotate(1.2deg);max-width:430px;justify-self:end;width:100%}
+.alert-card .bar{display:flex;align-items:center;gap:10px;padding:13px 16px;background:#075E54;color:#fff}
+.alert-card .bar .av{width:32px;height:32px;border-radius:50%;background:#fff url(assets/logo-mark.png) center/cover}
+.alert-card .bar b{font-size:13.5px;display:block;line-height:1.2}
+.alert-card .bar small{font-size:11px;opacity:.8}
+.alert-card .body{background:#ECE5DD;padding:16px}
+.bubble{background:#fff;border-radius:0 10px 10px 10px;padding:12px 14px;font-size:13.5px;line-height:1.5;box-shadow:0 1px 1px rgba(0,0,0,.08);margin-bottom:10px}
+.bubble .t{display:inline-block;font-family:var(--mono);font-size:10px;letter-spacing:.12em;text-transform:uppercase;color:#fff;background:var(--clay);padding:3px 8px;border-radius:4px;margin-bottom:8px}
+.bubble .t.ok{background:var(--sage)}
+.bubble .meta{display:block;text-align:right;font-size:10.5px;color:#8a8a8a;margin-top:4px}
+.alert-card .tag{font-family:var(--mono);font-size:9.5px;letter-spacing:.14em;text-transform:uppercase;color:var(--faint);text-align:center;padding:9px;border-top:1px solid var(--line)}
+
+/* stat strip */
+.lg-strip{background:var(--brand);color:#fff}
+.lg-strip .wrap{display:grid;grid-template-columns:repeat(4,1fr)}
+.lg-strip .c{padding:22px 18px;border-right:1px solid rgba(255,255,255,.15)}
+.lg-strip .c:last-child{border-right:0}
+.lg-strip b{font-family:var(--disp);font-size:20px;display:block}
+.lg-strip span{font-size:12.5px;color:rgba(255,255,255,.75)}
+
+/* news */
+.lg-news-intro{max-width:62ch;color:var(--muted);font-size:16px;margin-top:12px}
+.news-grid{display:grid;grid-template-columns:1fr 1fr 1fr;gap:22px;margin-top:34px}
+.clip{background:#fff;border:1px solid var(--line);border-radius:var(--r);box-shadow:var(--shadow);display:flex;flex-direction:column;overflow:hidden;transition:transform .18s}
+.clip:hover{transform:translateY(-3px)}
+.clip.big{grid-row:span 2}
+.clip .img{background:#fff;border-bottom:1px solid var(--line);padding:12px 12px 6px}
+.clip .img img{display:block;width:100%;height:auto}
+.clip .in{padding:16px 18px 18px;display:flex;flex-direction:column;gap:8px;flex:1}
+.clip .src{font-family:var(--mono);font-size:10px;letter-spacing:.12em;text-transform:uppercase;color:var(--clay)}
+.clip p{font-size:14px;color:var(--ink)}
+.clip a.read{margin-top:auto;font-weight:600;font-size:13px;color:var(--brand)}
+.clip a.read:hover{text-decoration:underline}
+.clip.big .hl{background:#FFF6E8;border-left:3px solid var(--brass);padding:10px 12px;font-size:14px;border-radius:0 6px 6px 0}
+.more-news{margin-top:34px;border-top:1px solid var(--line)}
+.more-news summary{cursor:pointer;list-style:none;padding:18px 0;font-weight:600;color:var(--brand);display:flex;justify-content:space-between}
+.more-news summary::-webkit-details-marker{display:none}
+.more-news summary::after{content:"+";font-size:20px;line-height:1}
+.more-news[open] summary::after{content:"–"}
+.more-news ul{list-style:none;display:grid;grid-template-columns:1fr 1fr;gap:0 28px;padding-bottom:12px}
+.more-news li{padding:11px 0;border-top:1px solid var(--line);font-size:14px}
+.more-news li a{display:flex;justify-content:space-between;gap:14px}
+.more-news li a:hover b{color:var(--brand)}
+.more-news li b{font-weight:500}
+.more-news li span{font-family:var(--mono);font-size:10.5px;color:var(--faint);white-space:nowrap;padding-top:3px}
+.credit{font-size:11.5px;color:var(--faint);margin-top:14px}
+
+/* modus operandi */
+.mo{display:grid;grid-template-columns:repeat(4,1fr);gap:0;margin-top:34px;counter-reset:mo}
+.mo .st{position:relative;padding:26px 22px 24px;background:#fff;border:1px solid var(--line);margin-left:-1px}
+.mo .st:first-child{border-radius:var(--r) 0 0 var(--r);margin-left:0}
+.mo .st:last-child{border-radius:0 var(--r) var(--r) 0}
+.mo .n{font-family:var(--mono);font-size:11px;letter-spacing:.14em;color:var(--clay)}
+.mo h3{font-size:18px;margin:8px 0 8px}
+.mo p{font-size:14px;color:var(--muted)}
+.mo .st.catch{background:var(--ink);color:#fff;border-color:var(--ink);z-index:1;box-shadow:0 20px 40px -20px rgba(18,53,40,.6)}
+.mo .st.catch p{color:rgba(255,255,255,.8)}
+.mo .st.catch .flag{position:absolute;top:-13px;left:22px;background:#7FD3A6;color:var(--ink);font-family:var(--mono);font-size:10px;font-weight:700;letter-spacing:.12em;text-transform:uppercase;padding:5px 10px;border-radius:99px}
+.catch-note{margin-top:22px;display:flex;gap:14px;align-items:flex-start;background:rgba(30,91,65,.07);border:1px solid rgba(30,91,65,.2);border-radius:var(--r);padding:18px 20px;font-size:15px}
+.catch-note svg{width:24px;height:24px;flex-shrink:0;stroke:var(--brand);fill:none;stroke-width:1.8;margin-top:1px}
+
+/* risks */
+.risks{display:grid;grid-template-columns:repeat(3,1fr);gap:20px;margin-top:30px}
+.risk{background:#fff;border:1px solid var(--line);border-radius:var(--r);padding:24px}
+.risk .ic{width:42px;height:42px;border-radius:10px;background:rgba(180,85,45,.1);display:grid;place-items:center;margin-bottom:14px}
+.risk .ic svg{width:21px;height:21px;stroke:var(--clay);fill:none;stroke-width:1.8}
+.risk h3{font-size:17px;margin-bottom:6px}
+.risk p{font-size:14px;color:var(--muted)}
+
+/* how */
+.how{display:grid;grid-template-columns:repeat(4,1fr);gap:20px;margin-top:30px}
+.how .h{border-top:3px solid var(--brand);padding-top:18px}
+.how .n{font-family:var(--disp);font-weight:800;font-size:34px;color:rgba(30,91,65,.18);line-height:1}
+.how h3{font-size:17px;margin:8px 0 6px}
+.how p{font-size:14px;color:var(--muted)}
+
+/* plans */
+.plans{display:grid;grid-template-columns:1fr 1fr;gap:24px;margin-top:34px;max-width:980px}
+.plan{background:#fff;border:1px solid var(--line2);border-radius:14px;padding:30px;display:flex;flex-direction:column}
+.plan.prem{background:var(--ink);color:#fff;border-color:var(--ink);position:relative;box-shadow:0 30px 60px -30px rgba(18,53,40,.7)}
+.plan .pn{font-family:var(--mono);font-size:11px;letter-spacing:.2em;text-transform:uppercase;color:var(--brand)}
+.plan.prem .pn{color:#E3C27A}
+.plan .badge{position:absolute;top:22px;right:22px;background:#E3C27A;color:var(--ink);font-family:var(--mono);font-size:9.5px;font-weight:700;letter-spacing:.14em;text-transform:uppercase;padding:5px 10px;border-radius:99px}
+.plan .pr{font-family:var(--disp);font-weight:800;font-size:46px;letter-spacing:-.02em;margin:10px 0 2px}
+.plan .pr small{font-family:var(--body);font-weight:500;font-size:15px;color:var(--muted);letter-spacing:0}
+.plan.prem .pr small{color:rgba(255,255,255,.6)}
+.plan .per{font-size:13px;color:var(--muted);margin-bottom:20px}
+.plan.prem .per{color:rgba(255,255,255,.65)}
+.plan ul{list-style:none;display:flex;flex-direction:column;gap:11px;margin-bottom:26px}
+.plan li{font-size:14.5px;padding-left:26px;position:relative}
+.plan li::before{content:"";position:absolute;left:0;top:4px;width:16px;height:16px;border-radius:50%;background:rgba(30,91,65,.12) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%231E5B41' stroke-width='3.2'%3E%3Cpath d='M5 13l4 4L19 7'/%3E%3C/svg%3E") center/10px no-repeat}
+.plan.prem li::before{background-color:rgba(127,211,166,.2);background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%237FD3A6' stroke-width='3.2'%3E%3Cpath d='M5 13l4 4L19 7'/%3E%3C/svg%3E")}
+.plan li.lead{padding-left:0;font-weight:600;color:#E3C27A}
+.plan li.lead::before{display:none}
+.plan .btn{margin-top:auto}
+.plan.prem .btn{background:#7FD3A6;color:var(--ink)}
+.plan.prem .btn:hover{background:#9BE0BA}
+.pnote{max-width:980px;margin-top:18px;font-size:13.5px;color:var(--muted)}
+.addons{max-width:980px;margin-top:40px}
+.addons h3{font-size:18px;margin-bottom:14px}
+.ad-grid{display:grid;grid-template-columns:repeat(3,1fr);border:1px solid var(--line);border-radius:var(--r);overflow:hidden;background:#fff}
+.ad-grid div{padding:16px 18px;border-right:1px solid var(--line);border-bottom:1px solid var(--line)}
+.ad-grid div:nth-child(3n){border-right:0}
+.ad-grid div:nth-last-child(-n+3){border-bottom:0}
+.ad-grid b{display:block;font-size:14px;font-weight:600}
+.ad-grid span{font-family:var(--mono);font-size:12px;color:var(--brass-d)}
+
+/* trust + sunny */
+.trust{display:grid;grid-template-columns:1.1fr .9fr;gap:40px;align-items:center}
+.promises{display:flex;flex-direction:column;gap:16px;margin-top:24px}
+.promise{display:flex;gap:14px}
+.promise .ic{width:40px;height:40px;border-radius:10px;background:rgba(30,91,65,.1);display:grid;place-items:center;flex-shrink:0}
+.promise .ic svg{width:20px;height:20px;stroke:var(--brand);fill:none;stroke-width:1.8}
+.promise h3{font-size:16px;margin-bottom:3px}
+.promise p{font-size:14px;color:var(--muted)}
+.sunny-card{background:#fff;border:1px solid var(--line);border-radius:16px;overflow:hidden;box-shadow:var(--shadow)}
+.sunny-card img{display:block;width:100%;aspect-ratio:4/3;object-fit:cover;object-position:center 20%}
+.sunny-card .in{padding:22px 24px}
+.sunny-card h3{font-size:20px}
+.sunny-card .role{font-size:13.5px;color:var(--muted);margin:4px 0 14px}
+.sunny-card .creds{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.sunny-card .creds div{background:var(--mist);border-radius:8px;padding:10px 12px}
+.sunny-card .creds b{font-family:var(--disp);font-size:17px;display:block}
+.sunny-card .creds span{font-size:11.5px;color:var(--muted)}
+.sunny-card q{display:block;margin-top:14px;font-style:italic;color:var(--ink);font-size:14px}
+
+/* who */
+.who{display:grid;grid-template-columns:repeat(4,1fr);gap:16px;margin-top:28px}
+.who div{background:#fff;border:1px solid var(--line);border-radius:var(--r);padding:20px}
+.who b{font-family:var(--disp);font-size:16px;display:block;margin-bottom:4px}
+.who span{font-size:13.5px;color:var(--muted)}
+
+/* faq */
+.faq{max-width:820px;margin-top:24px}
+.faq details{border-bottom:1px solid var(--line)}
+.faq summary{cursor:pointer;list-style:none;padding:18px 34px 18px 0;font-family:var(--disp);font-weight:600;font-size:16px;position:relative}
+.faq summary::-webkit-details-marker{display:none}
+.faq summary::after{content:"+";position:absolute;right:4px;top:15px;font-size:22px;color:var(--brand);font-weight:400}
+.faq details[open] summary::after{content:"–"}
+.faq p{padding:0 0 18px;color:var(--muted);font-size:14.5px;max-width:70ch}
+
+/* final cta form */
+.lg-final{background:var(--ink);color:#fff}
+.lg-final .wrap{display:grid;grid-template-columns:1fr 1fr;gap:48px;align-items:center;padding-top:72px;padding-bottom:72px}
+.lg-final h2{font-size:clamp(30px,4vw,46px);font-weight:800;text-transform:uppercase;letter-spacing:-.02em}
+.lg-final h2 em{font-style:normal;color:#7FD3A6}
+.lg-final p.lead2{color:rgba(255,255,255,.78);margin:16px 0 22px;max-width:44ch;font-size:16px}
+.lg-form{background:#fff;color:var(--ink);border-radius:16px;padding:26px;box-shadow:0 30px 60px -30px rgba(0,0,0,.6)}
+.lg-form h3{font-size:19px;margin-bottom:4px}
+.lg-form .s2{font-size:13px;color:var(--muted);margin-bottom:16px}
+.lg-form .row{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.lg-form label{display:block;font-size:12px;font-weight:600;color:var(--muted);margin:10px 0 5px}
+.lg-form input,.lg-form select{width:100%;font:inherit;font-size:14.5px;padding:11px 12px;border:1px solid var(--line2);border-radius:8px;background:var(--paper);color:var(--ink)}
+.lg-form input:focus,.lg-form select:focus{outline:2px solid var(--brand);outline-offset:0;border-color:transparent}
+.lg-form .err{border-color:var(--clay);background:#FFF5F1}
+.lg-form .btn{width:100%;margin-top:18px;padding:14px}
+.lg-form .fine{font-size:11.5px;color:var(--faint);text-align:center;margin-top:10px}
+
+/* sticky mobile cta */
+.lg-sticky{display:none}
+@media(max-width:980px){
+  .lg-sticky{display:flex;position:fixed;left:12px;right:12px;bottom:72px;z-index:205;gap:8px;transform:translateY(140%);transition:transform .25s}
+  .lg-sticky.show{transform:none}
+  .lg-sticky .btn{flex:1;box-shadow:0 12px 28px -10px rgba(0,0,0,.45)}
+  body{padding-bottom:64px}
+}
+
+/* responsive */
+@media(max-width:980px){
+  .lg-hero .wrap{grid-template-columns:1fr;gap:40px;padding-top:52px;padding-bottom:56px}
+  .alert-card{justify-self:start;transform:none}
+  .lg-strip .wrap{grid-template-columns:1fr 1fr}
+  .lg-strip .c:nth-child(2){border-right:0}
+  .lg-strip .c:nth-child(-n+2){border-bottom:1px solid rgba(255,255,255,.15)}
+  .lg-strip .c{padding:16px 14px}
+  .lg-strip b{font-size:16px}
+  .lg-strip span{font-size:12px;line-height:1.4;display:block}
+  .news-grid{grid-template-columns:1fr 1fr}
+  .clip.big{grid-row:auto;grid-column:span 2}
+  .mo{grid-template-columns:1fr 1fr;gap:14px}
+  .mo .st,.mo .st:first-child,.mo .st:last-child{border-radius:var(--r);margin-left:0}
+  .risks,.how{grid-template-columns:1fr 1fr}
+  .who{grid-template-columns:1fr 1fr}
+  .trust,.lg-final .wrap{grid-template-columns:1fr}
+  .more-news ul{grid-template-columns:1fr}
+}
+@media(max-width:620px){
+  .news-grid,.mo,.risks,.how,.plans,.who{grid-template-columns:1fr}
+  .clip.big{grid-column:auto}
+  .ad-grid{grid-template-columns:1fr 1fr}
+  .ad-grid div:nth-child(3n){border-right:1px solid var(--line)}
+  .ad-grid div:nth-child(2n){border-right:0}
+  .ad-grid div:nth-last-child(-n+3){border-bottom:1px solid var(--line)}
+  .ad-grid div:nth-last-child(-n+2){border-bottom:0}
+  .lg-form .row{grid-template-columns:1fr}
+  .plan{padding:24px}
+  .plan .pr{font-size:40px}
+}
+</style>
+</head>
+<body data-page="landguard">
+<div id="sharedNav"></div>
+
+<!-- HERO -->
+<header class="lg-hero">
+  <div class="wrap">
+    <div>
+      <div class="lg-brand">
+        <span class="sh"><svg viewBox="0 0 24 24"><path d="M12 3l8 3v6c0 4.5-3.4 8.3-8 9-4.6-.7-8-4.5-8-9V6z"/><path d="M8.5 12l2.4 2.4 4.6-4.6"/></svg></span>
+        <span><b>LANDGUARD</b><small>by Sunny</small></span>
+      </div>
+      <span class="kick">For NRIs &amp; owners who live away · Nashik · Trimbakeshwar · Igatpuri</span>
+      <h1>Your land.<em>Our watch.</em></h1>
+      <p class="sub">You live in the US, Dubai, Mumbai or Pune. Your land is in Nashik. We check it on the ground and in the government records every month, and tell you the moment something changes.</p>
+      <div class="cta">
+        <a class="btn wa js-wa" data-msg="Hi Sunny, I want to protect my land with LandGuard." href="https://wa.me/917666369251" target="_blank" rel="noopener">Protect my land</a>
+        <a class="btn ghost" href="#plans">See plans · from ₹15,000/yr</a>
+      </div>
+      <div class="ticks"><span>No Power of Attorney needed</span><span>We never hold your originals</span><span>Proof with every report</span></div>
+    </div>
+    <div class="alert-card" aria-label="Sample LandGuard WhatsApp report">
+      <div class="bar"><span class="av"></span><span><b>LandGuard by Sunny</b><small>Monthly check · Survey No. ••/2</small></span></div>
+      <div class="body">
+        <div class="bubble"><span class="t ok">All clear</span><br>7/12, ferfar and IGR checked today. No new entry on your survey number. Site visited: fencing intact, 38 trees healthy. 6 geo-tagged photos attached.<span class="meta">Nov · 10:42</span></div>
+        <div class="bubble"><span class="t">Mutation alert</span><br>A new ferfar entry has appeared on your 7/12. It is not from you. Screenshot attached. I'm calling you now so we can file an objection in time.<span class="meta">Dec · 09:15</span></div>
+      </div>
+      <div class="tag">Sample report · illustration</div>
+    </div>
+  </div>
+</header>
+
+<div class="lg-strip">
+  <div class="wrap">
+    <div class="c"><b>Every month</b><span>7/12, ferfar, Aapli Chawadi &amp; IGR checked</span></div>
+    <div class="c"><b>Geo-tagged</b><span>Date-stamped site visit photos</span></div>
+    <div class="c"><b>Drone survey</b><span>By a registered drone pilot</span></div>
+    <div class="c"><b>Same-day call</b><span>The moment something looks wrong</span></div>
+  </div>
+</div>
+
+<!-- NEWS -->
+<section class="s" id="news">
+  <div class="wrap">
+    <div class="reveal">
+      <span class="kick" style="color:var(--clay)">In the news · Maharashtra</span>
+      <h2 style="font-size:clamp(28px,3.6vw,42px);margin-top:10px;max-width:22ch">This is happening to owners who don't visit their land.</h2>
+      <p class="lg-news-intro">Gangs look for land whose owner hasn't been seen in years. With a fake Aadhaar, a forged Power of Attorney or a name change in the gazette, they create a "new owner", register a sale and change the 7/12. Most owners find out only when it has already been sold on.</p>
+    </div>
+
+    <div class="news-grid reveal">
+      <article class="clip big">
+        <div class="img"><img src="assets/landguard/news-05.jpg" alt="Navbharat headline: land mafia created a fake owner and sold land worth crores" width="560" height="500"></div>
+        <div class="in">
+          <span class="src">Navbharat · 15 Jun 2026 · Chh. Sambhajinagar</span>
+          <p class="hl"><b>How they pick targets:</b> the report says agents first look for land whose owners haven't visited for a long time, then build a fake owner through a gazette name change and a matching Aadhaar.</p>
+          <p>It ends with a warning to owners who live away: keep checking your land records.</p>
+          <a class="read" href="https://navbharatlive.com/maharashtra/aurangabad/chhatrapati-sambhajinagar-land-mafia-scam-government-gazette-forgery-1799066.html" target="_blank" rel="noopener nofollow">Read the report on Navbharat →</a>
+        </div>
+      </article>
+      <article class="clip">
+        <div class="img"><img src="assets/landguard/news-01.jpg" alt="Free Press Journal headline: Panvel police arrest five in ₹2.29-crore land fraud" width="1025" height="260"></div>
+        <div class="in">
+          <span class="src">Free Press Journal · 1 Aug 2026 · Panvel</span>
+          <p>Both owners had died abroad; their heirs live in Israel and the US. A gang showed them as alive with fake IDs and sold 47 guntha for ₹2.29 crore.</p>
+          <a class="read" href="https://www.freepressjournal.in/mumbai/panvel-police-arrest-five-in-229-crore-land-fraud-deceased-owners-allegedly-shown-alive-using-forged-documents" target="_blank" rel="noopener nofollow">Read on FPJ →</a>
+        </div>
+      </article>
+      <article class="clip">
+        <div class="img"><img src="assets/landguard/news-02.jpg" alt="Free Press Journal headline: Nashik gang uses fake PAN, Aadhaar to sell plot" width="1025" height="200"></div>
+        <div class="in">
+          <span class="src">Free Press Journal · 30 Dec 2025 · Nashik</span>
+          <p>A Nashik owner's plot was sold behind his back using a fake PAN and Aadhaar in his name. Seven people were booked, a lawyer among them.</p>
+          <a class="read" href="https://www.freepressjournal.in/pune/nashik-gang-uses-fake-pan-aadhaar-to-sell-plot-lawyer-among-7-accused-in-fraud-case" target="_blank" rel="noopener nofollow">Read on FPJ →</a>
+        </div>
+      </article>
+      <article class="clip">
+        <div class="img"><img src="assets/landguard/news-03.jpg" alt="Free Press Journal headline: Nashik forged documents used to transfer flat in deceased man's name" width="1025" height="260"></div>
+        <div class="in">
+          <span class="src">Free Press Journal · 8 Jun 2026 · Satpur, Nashik</span>
+          <p>A fake voter ID in a dead man's name was used to transfer his property. The report links it to a plot mafia working in Satpur, Gangapur and Adgaon.</p>
+          <a class="read" href="https://www.freepressjournal.in/pune/nashik-forged-documents-used-to-transfer-mhada-flat-in-deceased-mans-name-three-booked" target="_blank" rel="noopener nofollow">Read on FPJ →</a>
+        </div>
+      </article>
+      <article class="clip">
+        <div class="img"><img src="assets/landguard/news-04.jpg" alt="Lokmat Times headline: fraudster grabs 1.20-hectare land using forged power of attorney" width="1025" height="262"></div>
+        <div class="in">
+          <span class="src">Lokmat Times · 26 Mar 2026 · Paithan</span>
+          <p>A forged Power of Attorney was enough to register and sell 1.20 hectares of farm land. It came out only because a document number didn't match.</p>
+          <a class="read" href="https://www.lokmattimes.com/aurangabad/thane-fraudster-grabs-120-hectare-land-using-forged-power-of-attorney-case-filed-in-satara" target="_blank" rel="noopener nofollow">Read on Lokmat Times →</a>
+        </div>
+      </article>
+    </div>
+
+    <details class="more-news reveal">
+      <summary>10 more reports from across Maharashtra</summary>
+      <ul>
+        <li><a href="https://www.lokmattimes.com/nashik/nashik-land-scam-rs300-crore-fraud-uncovered-involving-builders-trustees-37-booked-for-forging-documents-a519" target="_blank" rel="noopener nofollow"><b>Nashik: ₹300 crore land scam with forged documents, 37 booked</b><span>Lokmat Times · Jun 2025</span></a></li>
+        <li><a href="https://www.lokmattimes.com/nashik/nashik-plot-sale-scam-rs-633-crore-fraud-in-fake-plot-deal-victim-receives-death-threats-a519" target="_blank" rel="noopener nofollow"><b>Nashik: ₹6.33 crore lost in a fake plot deal</b><span>Lokmat Times · Apr 2025</span></a></li>
+        <li><a href="https://www.freepressjournal.in/pune/nashik-nine-land-records-department-employees-suspended-in-mhada-land-case" target="_blank" rel="noopener nofollow"><b>Nashik: 9 land records staff suspended over mutation entries</b><span>FPJ</span></a></li>
+        <li><a href="https://www.freepressjournal.in/mumbai/navi-mumbai-news-12-booked-for-using-dead-mans-identity-to-fraudulently-obtain-cidco-plot-in-panvel" target="_blank" rel="noopener nofollow"><b>Panvel: a dead man's identity used to take a plot, 12 booked</b><span>FPJ · Dec 2025</span></a></li>
+        <li><a href="https://www.freepressjournal.in/amp/mumbai/chilling-land-grab-in-uran-four-booked-for-raising-dead-woman-to-impersonate-her-usurp-cidco-plot-worth-crores" target="_blank" rel="noopener nofollow"><b>Uran: impostor posed as a dead woman to grab her plot</b><span>FPJ</span></a></li>
+        <li><a href="https://www.lokmattimes.com/aurangabad/fake-ownership-claims-crores-in-land-fraud-in-a-single-day" target="_blank" rel="noopener nofollow"><b>Fake ownership claims: crores of land fraud in one day</b><span>Lokmat Times · Jan 2026</span></a></li>
+        <li><a href="https://www.lokmattimes.com/aurangabad/land-grab-scam-exposed-using-fake-aadhaar-documents" target="_blank" rel="noopener nofollow"><b>Land grabbed with a fake Aadhaar and a fake POA</b><span>Lokmat Times · Mar 2026</span></a></li>
+        <li><a href="https://www.lokmattimes.com/aurangabad/city-in-grip-of-land-mafia-fourth-land-scam-in-a-month" target="_blank" rel="noopener nofollow"><b>Fourth land scam in a single month in one city</b><span>Lokmat Times · Apr 2026</span></a></li>
+        <li><a href="https://www.lokmattimes.com/maharashtra/forged-partnership-deed-used-to-grab-land-fir-against-four-talathis-role-questioned-a521" target="_blank" rel="noopener nofollow"><b>Forged deed used to change the 7/12, talathi's role questioned</b><span>Lokmat Times · Mar 2026</span></a></li>
+        <li><a href="https://navbharatlive.com/maharashtra/akola/fake-aadhaar-land-scam-two-acre-agricultural-land-arrests-akola-1824211.html" target="_blank" rel="noopener nofollow"><b>Akola: Aadhaar with a swapped photo used to take 2 acres</b><span>Navbharat · 2026</span></a></li>
+      </ul>
+    </details>
+    <p class="credit">Headlines and images belong to their publishers and link to the original reports. Summaries are ours.</p>
+  </div>
+</section>
+
+<!-- MODUS OPERANDI -->
+<section class="s tint">
+  <div class="wrap">
+    <div class="reveal">
+      <span class="kick">How land gets taken</span>
+      <h2 style="font-size:clamp(26px,3.2vw,38px);margin-top:10px">Four steps. You usually hear about it at step four.</h2>
+    </div>
+    <div class="mo reveal">
+      <div class="st"><span class="n">01 · SPOTTED</span><h3>Nobody visits</h3><p>No fence, no activity, owner abroad or in another city. The land looks forgotten.</p></div>
+      <div class="st"><span class="n">02 · FAKE OWNER</span><h3>Papers are forged</h3><p>Fake Aadhaar or PAN, a forged Power of Attorney, or a name change in the gazette. Someone poses as you at the registrar.</p></div>
+      <div class="st catch"><span class="flag">LandGuard catches it here</span><span class="n" style="color:#7FD3A6">03 · RECORDS CHANGE</span><h3>A new entry on your 7/12</h3><p>A sale gets registered and a new ferfar appears. We check every month, so it gets flagged while there is still time to object.</p></div>
+      <div class="st"><span class="n">04 · SOLD ON</span><h3>The land changes hands</h3><p>It's resold, sometimes twice. Getting it back now means police cases and years in court.</p></div>
+    </div>
+    <div class="catch-note reveal"><svg viewBox="0 0 24 24"><path d="M12 3l8 3v6c0 4.5-3.4 8.3-8 9-4.6-.7-8-4.5-8-9V6z"/><path d="M12 8v5M12 16h.01"/></svg><span>A mutation entry is far easier to stop before it is certified than to undo years later. LandGuard's whole job is to make sure you know in time.</span></div>
+  </div>
+</section>
+
+<!-- RISKS -->
+<section class="s">
+  <div class="wrap">
+    <div class="reveal"><span class="kick">Why owners who live away are at risk</span><h2 style="font-size:clamp(26px,3.2vw,38px);margin-top:10px">It's not only fraud.</h2></div>
+    <div class="risks reveal">
+      <div class="risk"><div class="ic"><svg viewBox="0 0 24 24"><path d="M3 21V9l9-6 9 6v12"/><path d="M3 21h18M9 21v-6h6v6"/></svg></div><h3>Encroachment</h3><p>Empty land invites fencing, sheds or a new path. You hear about it months later.</p></div>
+      <div class="risk"><div class="ic"><svg viewBox="0 0 24 24"><path d="M14 3H6a1 1 0 00-1 1v16a1 1 0 001 1h12a1 1 0 001-1V8z"/><path d="M14 3v5h5M9 13h6M9 17h4"/></svg></div><h3>Silent mutations</h3><p>A new ferfar or registration on your 7/12 can go through without you ever knowing.</p></div>
+      <div class="risk"><div class="ic"><svg viewBox="0 0 24 24"><path d="M12 22V12M12 12c0-4 3-7 7-7 0 4-3 7-7 7zM12 15c0-3-2.5-5.5-6-5.5 0 3 2.5 5.5 6 5.5z"/></svg></div><h3>Neglect</h3><p>Trees dry out, rubbish gets dumped, fencing breaks and dues pile up unseen.</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- HOW IT WORKS -->
+<section class="s tint">
+  <div class="wrap">
+    <div class="reveal"><span class="kick">How LandGuard works</span><h2 style="font-size:clamp(26px,3.2vw,38px);margin-top:10px">Ground and records, watched together.</h2></div>
+    <div class="how reveal">
+      <div class="h"><span class="n">01</span><h3>Baseline check</h3><p>Full due diligence of your title, plus a site survey with GPS points and a drone photo. Included, no onboarding fee.</p></div>
+      <div class="h"><span class="n">02</span><h3>Records watch</h3><p>7/12, ferfar, Aapli Chawadi notices and IGR registrations, checked online every month.</p></div>
+      <div class="h"><span class="n">03</span><h3>Site visits</h3><p>Boundaries, fencing and trees checked, with date-stamped, geo-tagged photos.</p></div>
+      <div class="h"><span class="n">04</span><h3>WhatsApp report</h3><p>A clear report after every check, and an instant call if something is wrong.</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- PLANS -->
+<section class="s" id="plans">
+  <div class="wrap">
+    <div class="reveal"><span class="kick">Plans</span><h2 style="font-size:clamp(26px,3.2vw,38px);margin-top:10px">Two plans. One fixed yearly fee.</h2></div>
+    <div class="plans reveal">
+      <div class="plan">
+        <span class="pn">Standard</span>
+        <div class="pr">₹15,000 <small>/ year</small></div>
+        <div class="per">About ₹1,250 a month</div>
+        <ul>
+          <li>Baseline due diligence and site survey</li>
+          <li>7/12, ferfar, Aapli Chawadi and IGR checked every month</li>
+          <li>Site visit every 3 months</li>
+          <li>Drone video once a year</li>
+          <li>Tax and dues status check</li>
+          <li>WhatsApp report after every check</li>
+          <li>Encroachment or fraud support at ₹5,000 per incident</li>
+        </ul>
+        <a class="btn primary js-wa" data-msg="Hi Sunny, I'm interested in the LandGuard Standard plan (₹15,000/year)." href="https://wa.me/917666369251" target="_blank" rel="noopener">Start with Standard</a>
+      </div>
+      <div class="plan prem">
+        <span class="badge">Full cover</span>
+        <span class="pn">Premium</span>
+        <div class="pr">₹35,000 <small>/ year</small></div>
+        <div class="per">For NRIs and high-value land</div>
+        <ul>
+          <li class="lead">Everything in Standard, plus:</li>
+          <li>Records checked every 15 days</li>
+          <li>Site visit every month</li>
+          <li>Drone video every 3 months</li>
+          <li>2 encroachment or fraud incidents handled per year, then ₹3,500 each</li>
+          <li>Year-end PDF summary of your property</li>
+        </ul>
+        <a class="btn js-wa" data-msg="Hi Sunny, I'm interested in the LandGuard Premium plan (₹35,000/year)." href="https://wa.me/917666369251" target="_blank" rel="noopener">Get Premium cover</a>
+      </div>
+    </div>
+    <p class="pnote reveal">Prices cover up to 1 acre or 1 plot. Add ₹2,500 for every extra acre, anywhere in Nashik, Trimbakeshwar or Igatpuri. Paid once a year, in advance.</p>
+
+    <div class="addons reveal">
+      <h3>Add-ons, only when you need them</h3>
+      <div class="ad-grid">
+        <div><b>Watering trees</b><span>₹20 / tree / month</span></div>
+        <div><b>Extra site visit</b><span>₹2,000 / visit</span></div>
+        <div><b>Extra drone shoot</b><span>₹3,000 / shoot</span></div>
+        <div><b>Fencing</b><span>Quote by plot size</span></div>
+        <div><b>Paying tax at an office</b><span>₹2,000 / visit + tax</span></div>
+        <div><b>Advocate, court, govt fees</b><span>At actual, written quote first</span></div>
+      </div>
+      <p class="pnote">Every add-on is quoted on WhatsApp and done only after your approval.</p>
+    </div>
+  </div>
+</section>
+
+<!-- TRUST -->
+<section class="s tint">
+  <div class="wrap trust">
+    <div class="reveal">
+      <span class="kick">Why trust us with your land</span>
+      <h2 style="font-size:clamp(26px,3.2vw,38px);margin-top:10px">We watch. We don't take control.</h2>
+      <div class="promises">
+        <div class="promise"><div class="ic"><svg viewBox="0 0 24 24"><rect x="4" y="10" width="16" height="11" rx="2"/><path d="M8 10V7a4 4 0 018 0v3"/></svg></div><div><h3>Your papers stay yours</h3><p>We never hold your original documents or a Power of Attorney.</p></div></div>
+        <div class="promise"><div class="ic"><svg viewBox="0 0 24 24"><path d="M4 7h3l2-3h6l2 3h3a1 1 0 011 1v11a1 1 0 01-1 1H4a1 1 0 01-1-1V8a1 1 0 011-1z"/><circle cx="12" cy="13" r="4"/></svg></div><div><h3>Proof every time</h3><p>Date-stamped photos and record screenshots with each report.</p></div></div>
+        <div class="promise"><div class="ic"><svg viewBox="0 0 24 24"><path d="M9 12l2 2 4-4"/><circle cx="12" cy="12" r="9"/></svg></div><div><h3>Nothing done without your yes</h3><p>Every add-on and every legal step is quoted on WhatsApp first.</p></div></div>
+        <div class="promise"><div class="ic"><svg viewBox="0 0 24 24"><path d="M3 12h4l3-8 4 16 3-8h4"/></svg></div><div><h3>Honest about limits</h3><p>No one can promise fraud will never be tried. We promise you'll know fast, with proof, while there's time to act.</p></div></div>
+      </div>
+    </div>
+    <div class="sunny-card reveal">
+      <img src="assets/sunny.jpg" alt="Sunny Maniyar">
+      <div class="in">
+        <h3>Sunny Maniyar</h3>
+        <div class="role">Land &amp; property consultant, Nashik · Legal due diligence specialist</div>
+        <div class="creds">
+          <div><b>10+ yrs</b><span>Land, plots &amp; title checks</span></div>
+          <div><b>55K</b><span>Following on Instagram</span></div>
+          <div><b>351</b><span>Video explainers</span></div>
+          <div><b>Registered</b><span>Drone pilot</span></div>
+        </div>
+        <q>Buy land, that's the only real asset. Then make sure it stays yours.</q>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- WHO -->
+<section class="s">
+  <div class="wrap">
+    <div class="reveal"><span class="kick">Who it's for</span><h2 style="font-size:clamp(26px,3.2vw,38px);margin-top:10px">If you can't see your land every month.</h2></div>
+    <div class="who reveal">
+      <div><b>NRIs</b><span>US, UK, Canada, Dubai, Australia: land back home in Nashik.</span></div>
+      <div><b>Heirs</b><span>Inherited land you've rarely visited, maybe never.</span></div>
+      <div><b>City owners</b><span>Living in Mumbai or Pune, land in Igatpuri or Trimbakeshwar.</span></div>
+      <div><b>Investors</b><span>Several parcels held for the long term.</span></div>
+    </div>
+  </div>
+</section>
+
+<!-- FAQ -->
+<section class="s tint">
+  <div class="wrap">
+    <div class="reveal"><span class="kick">Questions</span><h2 style="font-size:clamp(26px,3.2vw,38px);margin-top:10px">Before you sign up</h2></div>
+    <div class="faq reveal">
+      <details><summary>Do you need my original documents or a Power of Attorney?</summary><p>No. We only need copies: your 7/12, survey or gat number, and any sale deed you have. Originals and a POA stay with you.</p></details>
+      <details><summary>What happens if you find a problem?</summary><p>You get a call and a WhatsApp the same day, with screenshots and photos. With your approval we file an objection, a police complaint or bring in an advocate. Standard covers this at ₹5,000 per incident; Premium includes 2 incidents a year. Advocate, court and government fees are at actual, with a written quote first.</p></details>
+      <details><summary>Which areas do you cover?</summary><p>Land and plots anywhere in Nashik, Trimbakeshwar and Igatpuri.</p></details>
+      <details><summary>My land is bigger than 1 acre. What does it cost?</summary><p>Add ₹2,500 a year for every extra acre. For example, 3 acres on Standard is ₹20,000 a year.</p></details>
+      <details><summary>How do I get reports?</summary><p>On WhatsApp, after every check: what was checked, what was found, and date-stamped, geo-tagged photos. Premium also gets a year-end PDF summary.</p></details>
+      <details><summary>Is there an onboarding fee?</summary><p>No. The baseline due diligence and site survey are included in the yearly fee, which is paid once a year in advance.</p></details>
+      <details><summary>Can you guarantee nobody will ever try to take my land?</summary><p>No one honestly can. What LandGuard does is make sure that if someone tries, you know quickly, with proof, while it can still be stopped.</p></details>
+    </div>
+  </div>
+</section>
+
+<!-- FINAL CTA -->
+<section class="lg-final" id="start">
+  <div class="wrap">
+    <div class="reveal">
+      <span class="kick" style="color:#E3C27A">Talk to Sunny</span>
+      <h2>When did you last <em>see your land?</em></h2>
+      <p class="lead2">Send your village and survey number on WhatsApp. Sunny will tell you which plan fits your land and what happens next.</p>
+      <a class="btn wa js-wa" data-msg="Hi Sunny, I want to protect my land with LandGuard." href="https://wa.me/917666369251" target="_blank" rel="noopener">WhatsApp +91 76663 69251</a>
+    </div>
+    <form class="lg-form reveal" id="lgForm" novalidate>
+      <h3>Protect my land</h3>
+      <div class="s2">Opens WhatsApp with your details filled in. Nothing is stored on this site.</div>
+      <div class="row">
+        <div><label for="lgName">Your name</label><input id="lgName" autocomplete="name" placeholder="Full name"></div>
+        <div><label for="lgPhone">WhatsApp number</label><input id="lgPhone" type="tel" autocomplete="tel" placeholder="+1 555 123 4567"></div>
+      </div>
+      <div class="row">
+        <div><label for="lgCity">Where you live</label><input id="lgCity" placeholder="e.g. New Jersey, Dubai, Pune"></div>
+        <div><label for="lgLoc">Land location</label><input id="lgLoc" placeholder="Village / taluka"></div>
+      </div>
+      <div class="row">
+        <div><label for="lgSize">Approx. size</label><input id="lgSize" placeholder="e.g. 2 acres, 1 plot"></div>
+        <div><label for="lgPlan">Plan</label><select id="lgPlan"><option>Not sure yet</option><option>Standard · ₹15,000/yr</option><option>Premium · ₹35,000/yr</option></select></div>
+      </div>
+      <button class="btn wa" type="submit">Send to Sunny on WhatsApp</button>
+      <div class="fine">Sunny replies personally.</div>
+    </form>
+  </div>
+</section>
+
+<div class="lg-sticky" id="lgSticky">
+  <a class="btn wa js-wa" data-msg="Hi Sunny, I want to protect my land with LandGuard." href="https://wa.me/917666369251" target="_blank" rel="noopener">Protect my land</a>
+  <a class="btn primary" href="#plans" style="flex:.7">Plans</a>
+</div>
+
+<div id="sharedFoot"></div>
+<script src="assets/config.js"></script>
+<script src="assets/app.js"></script>
+<script>
+(function(){
+  var WA_NO="917666369251";
+  var q=new URLSearchParams(location.search);
+  var src=q.get('utm_source')||q.get('src')||'';
+  var camp=q.get('utm_campaign')||'';
+  function via(){return src?"\n(Source: "+src+(camp?" / "+camp:"")+")":"";}
+  function waURL(msg){return "https://wa.me/"+WA_NO+"?text="+encodeURIComponent(msg+via());}
+  document.querySelectorAll('.js-wa').forEach(function(a){a.href=waURL(a.dataset.msg||"Hi Sunny, I want to know about LandGuard.");});
+  var f=document.getElementById('lgForm');
+  f.addEventListener('submit',function(e){
+    e.preventDefault();
+    var n=document.getElementById('lgName'),p=document.getElementById('lgPhone'),ok=true;
+    [n,p].forEach(function(el){el.classList.remove('err');});
+    if(!n.value.trim()){n.classList.add('err');ok=false;}
+    if(p.value.replace(/\D/g,'').length<8){p.classList.add('err');ok=false;}
+    if(!ok)return;
+    var v=function(id){return document.getElementById(id).value.trim()||'-';};
+    var msg="Hi Sunny, I want to protect my land with LandGuard.\n\nName: "+v('lgName')+"\nWhatsApp: "+v('lgPhone')+"\nLives in: "+v('lgCity')+"\nLand location: "+v('lgLoc')+"\nSize: "+v('lgSize')+"\nPlan: "+v('lgPlan');
+    window.open(waURL(msg),'_blank','noopener');
+  });
+  var st=document.getElementById('lgSticky'),hero=document.querySelector('.lg-hero'),fin=document.getElementById('start');
+  function tog(){var y=window.scrollY,h=hero.offsetHeight,ft=fin.getBoundingClientRect().top;st.classList.toggle('show',y>h-80&&ft>window.innerHeight*.6);}
+  window.addEventListener('scroll',tog,{passive:true});tog();
+})();
+</script>
+<script defer src="/_vercel/insights/script.js"></script>
+</body>
+</html>

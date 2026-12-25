@@ -418,3 +418,22 @@ footer.site{border-top:1px solid var(--line);background:var(--white);padding:52p
   .reveal{opacity:1;transform:none}
   html{scroll-behavior:auto}
 }
+
+/* LandGuard nav tab */
+.navlinks a.lk.lg{display:inline-flex;align-items:center;gap:6px;color:var(--brand);font-weight:600;background:rgba(30,91,65,.08)}
+.navlinks a.lk.lg svg{width:15px;height:15px;stroke:currentColor;fill:none;stroke-width:2}
+.navlinks a.lk.lg:hover{background:rgba(30,91,65,.14)}
+.navlinks a.lk.lg.on{background:var(--brand);color:#fff}
+.tabbar a.lgtab{color:var(--brand);font-weight:600}
+/* LandGuard home band */
+.lg-band{display:grid;grid-template-columns:auto 1fr auto;gap:22px;align-items:center;background:var(--ink);color:#fff;border-radius:14px;padding:26px 28px;position:relative;overflow:hidden}
+.lg-band::before{content:"";position:absolute;inset:0;background:radial-gradient(500px 260px at 90% 0%,rgba(30,91,65,.95),transparent 70%);pointer-events:none}
+.lg-band>*{position:relative}
+.lg-band .sh{width:54px;height:54px;border-radius:13px;background:var(--brand);display:grid;place-items:center;box-shadow:0 0 0 1px rgba(255,255,255,.15)}
+.lg-band .sh svg{width:28px;height:28px;stroke:#fff;fill:none;stroke-width:1.8}
+.lg-band .kick{color:#E3C27A}
+.lg-band h2{font-size:clamp(20px,2.4vw,27px);margin:6px 0 6px}
+.lg-band p{color:rgba(255,255,255,.78);font-size:14.5px;max-width:62ch}
+.lg-band .btn{background:#7FD3A6;color:var(--ink)}
+.lg-band .btn:hover{background:#9BE0BA}
+@media(max-width:760px){.lg-band{grid-template-columns:1fr;padding:24px}.lg-band .btn{justify-self:start}}
