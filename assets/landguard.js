@@ -16,7 +16,12 @@
     if(!ok)return;
     var v=function(id){return document.getElementById(id).value.trim()||'-';};
     var msg="Hi Sunny, I want to protect my land with LandGuard.\n\nName: "+v('lgName')+"\nWhatsApp: "+v('lgPhone')+"\nLives in: "+v('lgCity')+"\nLand location: "+v('lgLoc')+"\nSize: "+v('lgSize')+"\nPlan: "+v('lgPlan');
+    if(window.fbq)fbq('track','Lead',{content_name:'LandGuard form',plan:v('lgPlan')});
     window.open(waURL(msg),'_blank','noopener');
+  });
+  document.addEventListener('click',function(e){
+    var a=e.target.closest&&e.target.closest('a[href*="wa.me"]');
+    if(a&&window.fbq)fbq('track','Contact',{content_name:(a.textContent||'').trim().slice(0,60)});
   });
   var st=document.getElementById('lgSticky'),hero=document.querySelector('.lg-hero'),fin=document.getElementById('start');
   function tog(){var y=window.scrollY,h=hero.offsetHeight,ft=fin.getBoundingClientRect().top;st.classList.toggle('show',y>h-80&&ft>window.innerHeight*.6);}
