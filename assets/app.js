@@ -7,17 +7,22 @@ const WAsvg='<svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2a10 10 0
 const PIN='<svg viewBox="0 0 24 24"><path d="M12 21s7-6.3 7-11a7 7 0 10-14 0c0 4.7 7 11 7 11z"/><circle cx="12" cy="10" r="2.4"/></svg>';
 const VER='<svg viewBox="0 0 24 24" fill="#4a9eff"><path d="M12 2l2.4 2.1 3.1-.5 1.1 3 2.9 1.4-1 3 1 3-2.9 1.4-1.1 3-3.1-.5L12 22l-2.4-2.1-3.1.5-1.1-3L2.5 16.5l1-3-1-3 2.9-1.4 1.1-3 3.1.5z"/><path d="M8.5 12l2.3 2.3 4.7-4.7" stroke="#fff" stroke-width="1.9" fill="none"/></svg>';
 const STL={av:["av","Available"],partly:["partly","Partly sold"],pre:["pre","Pre-launch"],sold:["sold","Sold"]};
+/* ---------- output safety: every value from the sheet goes through one of these ---------- */
+const E=v=>String(v==null?'':v).replace(/[&<>"'`]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;','`':'&#96;'}[c]));
+const safeUrl=v=>{try{const u=new URL(String(v||'').trim());return u.protocol==='https:'?u.href:'';}catch(e){return '';}};
+const has=(o,k)=>Object.prototype.hasOwnProperty.call(o,k);
 /* ---------- live data (Google Sheet via Apps Script; falls back to baked-in data) ---------- */
 function rowToParcel(r){
   const num=v=>{const n=parseFloat(v);return isNaN(n)?0:n;};
-  return {id:String(r.id).trim(),n:r.name||'',type:r.type||'Investment Land',reg:r.region||'Nashik City',
-    loc:r.locality||'',area:r.area||'',price:r.price||'',unit:r.unit||'',rank:num(r.rank),
-    st:STL[r.status]?r.status:'av',lat:num(r.lat)||19.99,lng:num(r.lng)||73.78,
-    ex:(r.exact==1||r.exact==='1'||r.exact===true)?1:0,link:r.maplink||'',tour:r.tour||'',
+  const t=v=>String(v==null?'':v).trim();
+  return {id:t(r.id),n:t(r.name),type:t(r.type)||'Investment Land',reg:t(r.region)||'Nashik City',
+    loc:t(r.locality),area:t(r.area),price:t(r.price),unit:t(r.unit),rank:num(r.rank),
+    st:has(STL,r.status)?r.status:'av',lat:num(r.lat)||19.99,lng:num(r.lng)||73.78,
+    ex:(r.exact==1||r.exact==='1'||r.exact===true)?1:0,link:safeUrl(r.maplink),tour:safeUrl(r.tour),
     q:(r.locality?r.locality+', ':'')+(r.region||'Nashik'),
     hl:String(r.highlights||'').split(';').map(s=>s.trim()).filter(Boolean),
     vf:r.verification||'Verified before sale.',gap:r.gap||'',
-    as:{L:1,P:0,V:0,T:r.tour?1:0}};
+    as:{L:1,P:0,V:0,T:safeUrl(r.tour)?1:0}};
 }
 async function loadLive(){
   const api=(window.SRE_CONFIG||{}).api;
@@ -83,7 +88,7 @@ function navHTML(){
     <a href="index.html" class="brand"><img class="mk" src="assets/logo-mark.png" alt="Sunny Real Estate" width="36" height="36"><span><b>Sunny Real Estate</b><small>Land &amp; Legality · Nashik</small></span></a>
     <div class="navlinks">${links.map(l=>`<a class="lk ${PAGE===l[2]?'on':''}${l[2]==='landguard'?' lg':''}" href="${l[0]}">${l[2]==='landguard'?'<svg viewBox="0 0 24 24"><path d="M12 3l8 3v6c0 4.5-3.4 8.3-8 9-4.6-.7-8-4.5-8-9V6z"/><path d="M8.5 12l2.4 2.4 4.6-4.6"/></svg>':''}${l[1]}</a>`).join('')}</div>
     <div class="nav-cta">
-      <button class="btn line" onclick="openLead(null)">Enquire</button>
+      <button class="btn line" data-act="lead">Enquire</button>
       ${PAGE==='landguard'?'':`<a class="btn primary" href="${SELLER_URL}" target="_blank" rel="noopener">Submit your property</a>`}
     </div>
   </div></nav>
@@ -102,7 +107,7 @@ function footHTML(){
       <div class="foot-cta">
         <h2>Found a parcel worth a conversation?</h2>
         <div style="display:flex;gap:10px;flex-wrap:wrap">
-          <button class="btn primary" onclick="openLead(null)">Enquire</button>
+          <button class="btn primary" data-act="lead">Enquire</button>
           <a class="btn wa" href="https://wa.me/${WA}" target="_blank" rel="noopener">${WAsvg}WhatsApp Sunny</a>
         </div>
       </div>
@@ -113,15 +118,15 @@ function footHTML(){
       </div>
     </div>
     <div class="fbot">
-      <span>© 2026 Sunny Real Estate · by Sunny Maniyar · <a href="admin.html" class="teamlink" style="color:inherit;text-decoration:underline">Team</a></span>
+      <span>© 2026 Sunny Real Estate · by Sunny Maniyar</span>
       <span class="disc">Rates, areas and availability are indicative and verified per parcel before sale. Exact map pins shown where confirmed; older parcels show locality view.</span>
     </div>
   </div></footer>`;
 }
 function modalsHTML(){
   return `
-  <div class="ov" id="dov"><div class="modal"><button class="mx" onclick="closeOv('dov')" aria-label="Close">✕</button><div id="dcontent"></div></div></div>
-  <div class="ov" id="lov"><div class="modal sm"><button class="mx" onclick="closeOv('lov')" aria-label="Close">✕</button>
+  <div class="ov" id="dov"><div class="modal"><button class="mx" data-act="close" data-id="dov" aria-label="Close">✕</button><div id="dcontent"></div></div></div>
+  <div class="ov" id="lov"><div class="modal sm"><button class="mx" data-act="close" data-id="lov" aria-label="Close">✕</button>
     <div id="leadForm">
       <div class="lead-head"><span class="kick">Enquiry</span><h2>Request a callback</h2><p>Sunny replies personally on WhatsApp.</p></div>
       <div class="lead-body">
@@ -146,7 +151,7 @@ function modalsHTML(){
           <div class="field"><label>Timeline <span class="opt">(optional)</span></label>
             <select id="inTime"><option value="">Select</option><option>Immediate</option><option>1–3 months</option><option>3–6 months</option><option>Just exploring</option></select></div>
         </div>
-        <div class="lead-submit"><button class="btn wa" id="leadSend" onclick="submitLead()">${WAsvg}Send to Sunny on WhatsApp</button></div>
+        <div class="lead-submit"><button class="btn wa" id="leadSend" data-act="send-lead">${WAsvg}Send to Sunny on WhatsApp</button></div>
         <div class="lead-note">Opens WhatsApp with your details pre-filled. Nothing is stored on this site.</div>
       </div>
     </div>
@@ -154,7 +159,7 @@ function modalsHTML(){
       <div class="tick"><svg viewBox="0 0 24 24"><path d="M5 13l4 4L19 7"/></svg></div>
       <h2>Sent</h2><p id="leadOkMsg">WhatsApp is opening with your details — press send and Sunny takes it from there.</p>
       <a class="btn wa" id="leadOkBtn" target="_blank" rel="noopener" style="margin-bottom:10px">Open WhatsApp again</a><br>
-      <button class="btn line" onclick="closeOv('lov')">Done</button>
+      <button class="btn line" data-act="close" data-id="lov">Done</button>
     </div>
   </div></div>`;
 }
@@ -173,14 +178,14 @@ function polySvg(seed){let s=0;for(const c of seed)s+=c.charCodeAt(0);const r=n=
   const pts=[];for(let i=0;i<5;i++)pts.push([55+r(50),8+r(55)]);
   return `<svg class="poly" viewBox="0 0 110 110"><polygon points="${pts.map(p=>p.join(',')).join(' ')}" fill="rgba(30,91,65,.05)" stroke="rgba(30,91,65,.3)" stroke-width="1"/></svg>`;}
 function recCard(p){
-  return `<article class="rec reveal${p.st==='sold'?' soldcard':''}" onclick="openDetail('${p.id}')">${polySvg(p.id)}
+  return `<article class="rec reveal${p.st==='sold'?' soldcard':''}" data-act="detail" data-id="${E(p.id)}">${polySvg(p.id)}
     ${p.st==='sold'?'<div class="stamp">Sold<small>Sunny Real Estate</small></div>':''}
-    <div class="rec-top"><span class="id">${p.id} · ${p.type}</span><span class="status ${STL[p.st][0]}">${STL[p.st][1]}</span></div>
+    <div class="rec-top"><span class="id">${E(p.id)} · ${E(p.type)}</span><span class="status ${STL[p.st][0]}">${STL[p.st][1]}</span></div>
     <div class="rec-body">
-      <h3>${p.n}</h3>
-      <div class="loc">${PIN}${p.loc} · ${p.reg}</div>
-      <div class="price"><b>${p.price}</b><span>${p.unit}</span></div>
-      <div class="meta"><span class="tagchip">${p.area}</span>${p.as.L?'<span class="tagchip">Layout</span>':''}${p.as.P?'<span class="tagchip">Photos</span>':''}${(p.as.V||p.as.T)?'<span class="tagchip">Video</span>':''}<span class="tagchip gold">${p.ex?'Exact pin':'Approx. pin'}</span></div>
+      <h3>${E(p.n)}</h3>
+      <div class="loc">${PIN}${E(p.loc)} · ${E(p.reg)}</div>
+      <div class="price"><b>${E(p.price)}</b><span>${E(p.unit)}</span></div>
+      <div class="meta"><span class="tagchip">${E(p.area)}</span>${p.as.L?'<span class="tagchip">Layout</span>':''}${p.as.P?'<span class="tagchip">Photos</span>':''}${(p.as.V||p.as.T)?'<span class="tagchip">Video</span>':''}<span class="tagchip gold">${p.ex?'Exact pin':'Approx. pin'}</span></div>
     </div></article>`;
 }
 function mapEmbed(p){const q=p.ex?`${p.lat},${p.lng}`:encodeURIComponent(p.q);return `https://www.google.com/maps?q=${q}&hl=en&z=${p.ex?16:13}&output=embed`;}
@@ -190,29 +195,29 @@ function openDetail(id){
   const soldStamp=p.st==='sold'?'<div class="stamp instamp">Sold<small>Sunny Real Estate</small></div>':'';
   document.getElementById('dcontent').innerHTML=`<div class="mgrid">
     <div class="mleft" style="position:relative">${soldStamp}
-      <div class="mtoprow"><span class="status ${STL[p.st][0]}">${STL[p.st][1]}</span><span class="id">${p.id} · ${p.type}</span></div>
-      <h2>${p.n}</h2>
-      <div class="mloc">${PIN}${p.loc} · ${p.reg}</div>
-      <div class="mprice"><span class="b">${p.price}</span><span class="s">${p.unit}</span></div>
+      <div class="mtoprow"><span class="status ${STL[p.st][0]}">${STL[p.st][1]}</span><span class="id">${E(p.id)} · ${E(p.type)}</span></div>
+      <h2>${E(p.n)}</h2>
+      <div class="mloc">${PIN}${E(p.loc)} · ${E(p.reg)}</div>
+      <div class="mprice"><span class="b">${E(p.price)}</span><span class="s">${E(p.unit)}</span></div>
       <div class="mfacts">
-        <div class="f"><div class="k">Area</div><div class="v">${p.area}</div></div>
-        <div class="f"><div class="k">Locality</div><div class="v">${p.reg}</div></div>
-        <div class="f"><div class="k">Type</div><div class="v">${p.type}</div></div>
+        <div class="f"><div class="k">Area</div><div class="v">${E(p.area)}</div></div>
+        <div class="f"><div class="k">Locality</div><div class="v">${E(p.reg)}</div></div>
+        <div class="f"><div class="k">Type</div><div class="v">${E(p.type)}</div></div>
         <div class="f"><div class="k">Map pin</div><div class="v">${p.ex?'Exact':'Approximate'}</div></div>
       </div>
       <div class="mst">On the ground</div>
-      <ul class="mhl">${p.hl.map(h=>`<li>${h}</li>`).join('')}</ul>
+      <ul class="mhl">${p.hl.map(h=>`<li>${E(h)}</li>`).join('')}</ul>
       <div class="vbox"><div class="vt"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M8.5 12l2.3 2.3 4.7-4.7"/></svg>Verification on file</div>
-        <p>${p.vf}${p.gap?` <span class="gap">${p.gap}</span>`:""}</p></div>
+        <p>${E(p.vf)}${p.gap?` <span class="gap">${E(p.gap)}</span>`:""}</p></div>
     </div>
     <div class="mright">
-      <div class="mmap"><div class="loadk">Loading map…</div><iframe loading="lazy" referrerpolicy="no-referrer-when-downgrade" src="${mapEmbed(p)}" title="Map of ${p.n}"></iframe></div>
+      <div class="mmap"><div class="loadk">Loading map…</div><iframe loading="lazy" referrerpolicy="no-referrer-when-downgrade" src="${E(mapEmbed(p))}" title="Map of ${E(p.n)}"></iframe></div>
       <div class="mright-pad">
         ${p.ex?'':'<span class="apx">Approximate area view</span>'}
         <div class="mcta">
-          <button class="btn primary" onclick="closeOv('dov');openLead('${p.id}')">${p.st==='sold'?'Sold — ask about similar parcels':'Enquire about this parcel'}</button>
-          <a class="btn line" href="${gml}" target="_blank" rel="noopener">Open in Google Maps</a>
-          ${p.tour?`<a class="btn line" href="${p.tour}" target="_blank" rel="noopener">View 360° tour</a>`:''}
+          <button class="btn primary" data-act="lead" data-id="${E(p.id)}">${p.st==='sold'?'Sold — ask about similar parcels':'Enquire about this parcel'}</button>
+          <a class="btn line" href="${E(gml)}" target="_blank" rel="noopener">Open in Google Maps</a>
+          ${p.tour?`<a class="btn line" href="${E(p.tour)}" target="_blank" rel="noopener">View 360° tour</a>`:''}
         </div>
       </div>
     </div>
@@ -258,10 +263,26 @@ function submitLead(){
   const url=`https://wa.me/${WA}?text=${encodeURIComponent(m)}`;
   document.getElementById('leadOkBtn').href=url;
   document.getElementById('leadOkMsg').textContent=leadPlot?`WhatsApp is opening with your details and ${leadPlot.id} tagged — press send.`:'WhatsApp is opening with your details — press send and Sunny takes it from there.';
-  window.open(url,'_blank');
+  window.open(url,'_blank','noopener');
   document.getElementById('leadForm').style.display='none';
   document.getElementById('leadOk').classList.add('show');
 }
+/* ---------- clicks: one listener instead of inline onclick, so the CSP can block inline script ---------- */
+const ACTIONS={
+  lead(id){closeOv('dov');openLead(id||null);},
+  detail(id){openDetail(id);},
+  close(id){closeOv(id);},
+  select(id){if(window.selectItem)window.selectItem(id,true);},
+  'send-lead'(){submitLead();},
+  'clear-filters'(){
+    document.querySelector('#typeChips .chip').click();
+    const r=document.getElementById('regSel');r.value='all';r.dispatchEvent(new Event('change'));
+  }
+};
+document.addEventListener('click',e=>{
+  const el=e.target.closest&&e.target.closest('[data-act]');
+  if(el&&has(ACTIONS,el.dataset.act))ACTIONS[el.dataset.act](el.dataset.id);
+});
 /* ---------- overlays ---------- */
 function showOv(id){document.getElementById(id).classList.add('show');document.body.style.overflow='hidden';}
 function closeOv(id){document.getElementById(id).classList.remove('show');document.body.style.overflow='';}
@@ -273,7 +294,7 @@ const TILE_OPTS={attribution:'© OpenStreetMap contributors',subdomains:'abc',ma
 function addPins(map,list,layer){
   list.forEach(p=>{
     const m=L.marker([p.lat,p.lng],{icon:L.divIcon({className:'',html:`<div class="pin ${p.ex?'exact':'approx'}"></div>`,iconSize:[15,15],iconAnchor:[8,8]})}).addTo(layer||map);
-    m.bindPopup(`<div class="pp-t">${p.n}</div><div class="pp-p">${p.price}</div><div class="pp-b" onclick="openDetail('${p.id}')">View parcel</div>`);
+    m.bindPopup(`<div class="pp-t">${E(p.n)}</div><div class="pp-p">${E(p.price)}</div><div class="pp-b" data-act="detail" data-id="${E(p.id)}">View parcel</div>`);
     p._m=m;
   });
 }
@@ -314,7 +335,7 @@ const INIT={
        if(soldDiff)return soldDiff;
        const x=a.rank||9e15,y=b.rank||9e15;return fSort?y-x:x-y;});
      grid.innerHTML=list.length?list.map(recCard).join(''):
-       `<div class="empty" style="grid-column:1/-1"><b>No parcels match these filters</b>Clear the filters to see all ${P.length} parcels.<br><button class="btn line" onclick="document.querySelector('#typeChips .chip').click();document.getElementById('regSel').value='all';document.getElementById('regSel').dispatchEvent(new Event('change'))">Clear filters</button></div>`;
+       `<div class="empty" style="grid-column:1/-1"><b>No parcels match these filters</b>Clear the filters to see all ${P.length} parcels.<br><button class="btn line" data-act="clear-filters">Clear filters</button></div>`;
      grid.querySelectorAll('.reveal').forEach(el=>el.classList.add('in'));
      const sold=P.filter(p=>p.st==='sold').length;
      document.getElementById('fcount').textContent=list.length+' of '+P.length+' parcels'+(sold?' · '+sold+' closed':'');
@@ -346,9 +367,9 @@ const INIT={
        if(list.length&&fil!=='all'){try{bigMap.fitBounds(list.map(p=>[p.lat,p.lng]),{padding:[40,40],maxZoom:13});}catch(e){}}}
      document.getElementById('bigCount').textContent=list.length+' parcels · Nashik district';
      document.getElementById('mlist').innerHTML=list.map(p=>`
-       <div class="mitem ${selId===p.id?'sel':''}" id="mi-${p.id}" onclick="selectItem('${p.id}',true)">
-         <div class="t">${p.n}</div>
-         <div class="r"><span class="p">${p.price}</span><span class="l">${p.loc}</span><span class="go" onclick="event.stopPropagation();openDetail('${p.id}')">Details</span></div>
+       <div class="mitem ${selId===p.id?'sel':''}" id="mi-${E(p.id)}" data-act="select" data-id="${E(p.id)}">
+         <div class="t">${E(p.n)}</div>
+         <div class="r"><span class="p">${E(p.price)}</span><span class="l">${E(p.loc)}</span><span class="go" data-act="detail" data-id="${E(p.id)}">Details</span></div>
        </div>`).join('');
    }
    document.querySelectorAll('#bigChips .chip').forEach(c=>c.onclick=()=>{document.querySelectorAll('#bigChips .chip').forEach(x=>x.classList.remove('on'));c.classList.add('on');fil=c.dataset.f;draw();});

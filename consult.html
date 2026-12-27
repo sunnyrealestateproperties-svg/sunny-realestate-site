@@ -23,7 +23,6 @@
 <meta name="theme-color" content="#1E5B41">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@600;700&family=Inter:wght@400;500;600&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.css">
 <link rel="stylesheet" href="assets/styles.css">
 </head>
 <body data-page="consult">
@@ -73,7 +72,7 @@
               <button class="chip-sel" data-v="Not sure yet">Not sure yet</button>
             </div>
           </div>
-          <div class="lead-submit"><button class="btn wa" onclick="pageLead()"><svg viewBox="0 0 24 24" fill="currentColor" width="15" height="15"><path d="M12 2a10 10 0 00-8.5 15.3L2 22l4.8-1.4A10 10 0 1012 2z"/></svg>Send to Sunny on WhatsApp</button></div>
+          <div class="lead-submit"><button class="btn wa" id="pSend"><svg viewBox="0 0 24 24" fill="currentColor" width="15" height="15"><path d="M12 2a10 10 0 00-8.5 15.3L2 22l4.8-1.4A10 10 0 1012 2z"/></svg>Send to Sunny on WhatsApp</button></div>
           <div class="lead-note">Opens WhatsApp with your details pre-filled. Nothing is stored on this site.</div>
         </div>
       </div>
@@ -82,29 +81,9 @@
 </section>
 
 <div id="sharedFoot"></div>
-<script src="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.js"></script>
 <script src="assets/config.js"></script>
 <script src="assets/app.js"></script>
-<script>
-let pv=null;
-document.addEventListener('DOMContentLoaded',()=>{
-  document.querySelectorAll('#pLook .chip-sel').forEach(c=>c.onclick=()=>{document.querySelectorAll('#pLook .chip-sel').forEach(x=>x.classList.remove('on'));c.classList.add('on');pv=c.dataset.v;});
-});
-function pageLead(){
-  const name=document.getElementById('pName').value.trim();
-  const phone=document.getElementById('pPhone').value.replace(/\D/g,'');
-  const email=document.getElementById('pEmail').value.trim();
-  let ok=true;
-  const fN=document.getElementById('pfName'),fP=document.getElementById('pfPhone');
-  if(!name){fN.classList.add('bad');ok=false;}else fN.classList.remove('bad');
-  if(phone.length<10){fP.classList.add('bad');ok=false;}else fP.classList.remove('bad');
-  if(!ok)return;
-  let m=`New enquiry from your website —\n\nName: ${name}\nPhone: ${phone}\n`;
-  if(email)m+=`Email: ${email}\n`;
-  m+=`Needs: ${pv||'Not specified'}\n`;
-  window.open(`https://wa.me/917666369251?text=${encodeURIComponent(m)}`,'_blank');
-}
-</script>
+<script src="assets/consult.js"></script>
 <script defer src="/_vercel/insights/script.js"></script>
 </body>
 </html>

@@ -6,7 +6,6 @@
 <meta name="robots" content="noindex, nofollow">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@600;700&family=Inter:wght@400;500;600&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.css">
 <link rel="stylesheet" href="assets/styles.css">
 <style>
 .lockscreen{min-height:60vh;display:flex;align-items:center;justify-content:center;padding:40px 16px}
@@ -138,13 +137,13 @@ async function refresh(){
 const TYPES=['N.A Plot','Investment Land','Farmhouse','Yellow Land','Bungalow'];
 const REGIONS=['Nashik City','Gangapur Road','Chandshi','Igatpuri','Trimbakeshwar','Niphad & Sinnar'];
 const openRows={};
-function esc(v){return String(v==null?'':v).replace(/"/g,'&quot;');}
+function esc(v){return String(v==null?'':v).replace(/[&<>"'`]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;','`':'&#96;'}[c]));}
 function render(){
   $('countHead').textContent=ROWS.length?ROWS.length+' parcels':'Parcels';
   $('list').innerHTML=ROWS.map((p,i)=>`
     <div class="arow-wrap">
     <div class="arow" id="row-${i}">
-      <div class="t">${p.name}<small>${p.id} · ${p.type} · ${p.locality||''}</small></div>
+      <div class="t">${esc(p.name)}<small>${esc(p.id)} · ${esc(p.type)} · ${esc(p.locality)}</small></div>
       <select onchange="mark(${i},'status',this.value)">${STATUSES.map(s=>`<option value="${s[0]}" ${p.status===s[0]?'selected':''}>${s[1]}</option>`).join('')}</select>
       <input value="${esc(p.price)}" placeholder="Price" onchange="mark(${i},'price',this.value)">
       <div class="arow-actions">

@@ -1,0 +1,5 @@
+# Internal files: keep in the repo, never publish on the website
+*.gs
+*.md
+*.csv
+.env*
