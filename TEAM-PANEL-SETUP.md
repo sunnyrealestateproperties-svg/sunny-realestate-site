@@ -5,7 +5,7 @@ After this, anyone on the team can mark a parcel **Sold**, change a price, or
 seconds. No developer, no redeploy.
 
 How it works: a private Google Sheet is the database. The website reads from it
-on every visit. The Team panel (yoursite.com/admin.html) writes to it, protected
+on every visit. The Team panel (yoursite.com/panel-7k2m9) writes to it, protected
 by a PIN. If Google is ever unreachable, the site quietly falls back to its
 built-in listings — it never breaks.
 
@@ -22,7 +22,7 @@ All 30 current parcels are now in the sheet.
 1. In the sheet: **Extensions → Apps Script**.
 2. Delete whatever code is there. Open **apps-script-code.gs** (in this folder),
    copy ALL of it, paste it in.
-3. On the line near the top, change `CHANGE-ME-1234` to your own team PIN.
+3. On the line near the top, put your own team PIN (16+ characters) between the quotes.
 4. Click the save icon.
 
 ## Step 3 — Publish it
@@ -38,11 +38,11 @@ All 30 current parcels are now in the sheet.
 2. Paste the URL between the quotes:  `api: "https://script.google.com/…/exec"`
 3. Re-upload the site folder to Vercel (drag and drop, same as before).
 
-Done. Open **sunnyrealestate.io/admin.html**, enter the PIN, and try changing a
+Done. Open **sunnyrealestate.io/panel-7k2m9**, enter the PIN, and try changing a
 status — refresh the main site and watch it update.
 
 ## Daily use
-- **Mark sold:** admin.html → find the parcel → status → Sold → Save.
+- **Mark sold:** team panel → find the parcel → status → Sold → Save.
   (Sold parcels drop to the bottom of the list with a Sold badge, and come off
   the maps and the homepage.)
 - **Change a price:** edit the price box → Save.

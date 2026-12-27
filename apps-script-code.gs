@@ -15,7 +15,7 @@
  * 6) Paste that URL into assets/config.js on the website, redeploy the site.
  */
 
-const PIN = 'CHANGE-ME-1234';   // ← team PIN for the admin panel. Change it!
+const PIN = '';   // ← set your own PIN here, 16+ characters. Never save the real PIN in this repo: it is public.
 
 const HEADERS = ['id','name','type','region','locality','area','price','unit',
   'rank','status','lat','lng','exact','maplink','tour','highlights','verification','gap'];
@@ -55,7 +55,7 @@ function doGet(e) {
 function doPost(e) {
   try {
     const body = JSON.parse(e.postData.contents);
-    if (String(body.pin) !== PIN) return json_({ ok: false, error: 'Wrong PIN' });
+    if (!PIN || String(body.pin) !== PIN) return json_({ ok: false, error: 'Wrong PIN' });
 
     const sh = sheet_();
     const values = sh.getDataRange().getValues();
