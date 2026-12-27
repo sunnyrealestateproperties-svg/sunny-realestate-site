@@ -243,6 +243,14 @@
   .plan .pr{font-size:40px}
 }
 </style>
+<!-- Meta Pixel -->
+<script>
+!function(f,b,e,v,n,t,s){if(f.fbq)return;n=f.fbq=function(){n.callMethod?n.callMethod.apply(n,arguments):n.queue.push(arguments)};if(!f._fbq)f._fbq=n;n.push=n;n.loaded=!0;n.version='2.0';n.queue=[];t=b.createElement(e);t.async=!0;t.src=v;s=b.getElementsByTagName(e)[0];s.parentNode.insertBefore(t,s)}(window,document,'script','https://connect.facebook.net/en_US/fbevents.js');
+fbq('init','1213396137828636');
+fbq('track','PageView');
+</script>
+<noscript><img height="1" width="1" style="display:none" src="https://www.facebook.com/tr?id=1213396137828636&ev=PageView&noscript=1"/></noscript>
+<!-- End Meta Pixel -->
 </head>
 <body data-page="landguard" data-wa="918767787053" data-wa-txt="+91 87677 87053">
 <div id="sharedNav"></div>
@@ -567,7 +575,12 @@
     if(!ok)return;
     var v=function(id){return document.getElementById(id).value.trim()||'-';};
     var msg="Hi Sunny, I want to protect my land with LandGuard.\n\nName: "+v('lgName')+"\nWhatsApp: "+v('lgPhone')+"\nLives in: "+v('lgCity')+"\nLand location: "+v('lgLoc')+"\nSize: "+v('lgSize')+"\nPlan: "+v('lgPlan');
+    if(window.fbq)fbq('track','Lead',{content_name:'LandGuard form',plan:v('lgPlan')});
     window.open(waURL(msg),'_blank','noopener');
+  });
+  document.addEventListener('click',function(e){
+    var a=e.target.closest&&e.target.closest('a[href*="wa.me"]');
+    if(a&&window.fbq)fbq('track','Contact',{content_name:(a.textContent||'').trim().slice(0,60)});
   });
   var st=document.getElementById('lgSticky'),hero=document.querySelector('.lg-hero'),fin=document.getElementById('start');
   function tog(){var y=window.scrollY,h=hero.offsetHeight,ft=fin.getBoundingClientRect().top;st.classList.toggle('show',y>h-80&&ft>window.innerHeight*.6);}
