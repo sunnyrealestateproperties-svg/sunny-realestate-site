@@ -81,7 +81,6 @@ const REELS=[
 ];
 /* ---------- shared chrome ---------- */
 const PAGE=document.body.dataset.page||"";
-const SELLER_URL="https://superprofile.bio/vp/6a8d21478361f600133d4612";
 function navHTML(){
   const links=[["landguard.html","LandGuard","landguard"],["parcels.html","Parcels","parcels"],["map.html","Map","map"],["videos.html","Instagram","videos"],["consult.html","Consult","consult"],["about.html","About","about"]];
   return `<nav class="site"><div class="wrap navrow">
@@ -89,7 +88,6 @@ function navHTML(){
     <div class="navlinks">${links.map(l=>`<a class="lk ${PAGE===l[2]?'on':''}${l[2]==='landguard'?' lg':''}" href="${l[0]}">${l[2]==='landguard'?'<svg viewBox="0 0 24 24"><path d="M12 3l8 3v6c0 4.5-3.4 8.3-8 9-4.6-.7-8-4.5-8-9V6z"/><path d="M8.5 12l2.4 2.4 4.6-4.6"/></svg>':''}${l[1]}</a>`).join('')}</div>
     <div class="nav-cta">
       <button class="btn line" data-act="lead">Enquire</button>
-      ${PAGE==='landguard'?'':`<a class="btn primary" href="${SELLER_URL}" target="_blank" rel="noopener">Submit your property</a>`}
     </div>
   </div></nav>
   <div class="tabbar">
