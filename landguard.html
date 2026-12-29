@@ -42,6 +42,13 @@
 .lg-hero .btn.ghost:hover{border-color:#fff}
 .lg-hero .ticks{display:flex;flex-wrap:wrap;gap:8px 20px;margin-top:30px;font-size:13px;color:rgba(255,255,255,.75)}
 .lg-hero .ticks span::before{content:"✓";color:#7FD3A6;font-weight:700;margin-right:7px}
+/* free 7/12 offer */
+.free-check{margin-top:26px;max-width:520px;background:rgba(255,255,255,.07);border:1px solid rgba(227,194,122,.55);border-radius:14px;padding:16px 18px}
+.free-check .fc-top{display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin-bottom:6px}
+.free-check .fc-badge{font-family:var(--mono);font-size:10px;letter-spacing:.14em;text-transform:uppercase;background:#E3C27A;color:var(--ink);padding:4px 8px;border-radius:5px;font-weight:700}
+.free-check b{font-size:17px}
+.free-check p{font-size:14px;color:rgba(255,255,255,.8);margin:4px 0 12px}
+.free-check .btn{width:100%;justify-content:center}
 
 /* sample alert card */
 .alert-card{background:#fff;color:var(--ink);border-radius:16px;box-shadow:0 30px 60px -25px rgba(0,0,0,.55);overflow:hidden;transform:rotate(1.2deg);max-width:430px;justify-self:end;width:100%}
@@ -268,6 +275,11 @@
         <a class="btn ghost" href="#plans">See plans · from ₹15,000/yr</a>
       </div>
       <div class="ticks"><span>No Power of Attorney needed</span><span>We never hold your originals</span><span>Proof with every report</span></div>
+      <div class="free-check" id="free-check">
+        <div class="fc-top"><span class="fc-badge">Free · first 20 owners</span><b>Free 7/12 check for your land</b></div>
+        <p>Send your taluka, village and gat/survey number on WhatsApp. Sunny checks the owner name, area and any new entry on your 7/12 and replies within 24 hours. No documents, no payment.</p>
+        <a class="btn wa js-wa" data-msg="Hi Sunny, I want the FREE 7/12 check for my land.&#10;Taluka: &#10;Village: &#10;Gat / Survey no.: " href="https://wa.me/918767787053" target="_blank" rel="noopener">Get my free 7/12 check</a>
+      </div>
     </div>
     <div class="alert-card" aria-label="Sample LandGuard WhatsApp report">
       <div class="bar"><span class="av"></span><span><b>LandGuard by Sunny</b><small>Monthly check · Survey No. ••/2</small></span></div>
@@ -546,7 +558,7 @@
 </section>
 
 <div class="lg-sticky" id="lgSticky">
-  <a class="btn wa js-wa" data-msg="Hi Sunny, I want to protect my land with LandGuard." href="https://wa.me/918767787053" target="_blank" rel="noopener">Protect my land</a>
+  <a class="btn wa js-wa" data-msg="Hi Sunny, I want the FREE 7/12 check for my land.&#10;Taluka: &#10;Village: &#10;Gat / Survey no.: " href="https://wa.me/918767787053" target="_blank" rel="noopener">Free 7/12 check</a>
   <a class="btn primary" href="#plans" style="flex:.7">Plans</a>
 </div>
 
