@@ -9,13 +9,14 @@
   var f=document.getElementById('lgForm');
   f.addEventListener('submit',function(e){
     e.preventDefault();
-    var n=document.getElementById('lgName'),p=document.getElementById('lgPhone'),ok=true;
-    [n,p].forEach(function(el){el.classList.remove('err');});
-    if(!n.value.trim()){n.classList.add('err');ok=false;}
+    var n=document.getElementById('lgName'),p=document.getElementById('lgPhone'),c=document.getElementById('lgCity'),l=document.getElementById('lgLoc'),ok=true;
+    [n,p,c,l].forEach(function(el){el.classList.remove('err');});
+    [n,c].forEach(function(el){if(!el.value.trim()){el.classList.add('err');ok=false;}});
+    if(l.value.trim().length<4){l.classList.add('err');ok=false;}
     if(p.value.replace(/\D/g,'').length<8){p.classList.add('err');ok=false;}
     if(!ok)return;
     var v=function(id){return document.getElementById(id).value.trim()||'-';};
-    var msg="Hi Sunny, I want to protect my land with LandGuard.\n\nName: "+v('lgName')+"\nWhatsApp: "+v('lgPhone')+"\nLives in: "+v('lgCity')+"\nLand location: "+v('lgLoc')+"\nSize: "+v('lgSize')+"\nPlan: "+v('lgPlan');
+    var msg="Hi Sunny, I want the FREE 7/12 check for my land.\n\nName: "+v('lgName')+"\nWhatsApp: "+v('lgPhone')+"\nLives in: "+v('lgCity')+"\nVillage / taluka / gat: "+v('lgLoc')+"\nSize: "+v('lgSize')+"\nPlan: "+v('lgPlan');
     if(window.fbq)fbq('track','Lead',{content_name:'LandGuard form',plan:v('lgPlan')});
     window.open(waURL(msg),'_blank','noopener');
   });
